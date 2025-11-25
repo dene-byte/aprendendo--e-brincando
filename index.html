@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <style>
+        body {
+            background-color: skyblue;
+
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogos de Sílabas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- MENU -->
+    <div id="menu" class="container menu-bg">
+        <h1>🎨 Atividades de Sílabas</h1>
+        <p>Escolha um jogo para começar:</p>
+        
+        <button class="menu-btn" onclick="iniciarJogo(1)">🎯 Os sons das sílaba</button>
+        <button class="menu-btn" onclick="iniciarJogo(2)">🔤 Complete a palavra</button>
+    </div>
+
+    <!-- ÁREA DE JOGO -->
+    <div id="jogo" class="container hidden">
+        <h1 id="tituloJogo"></h1>
+        <div id="conteudoJogo"></div>
+        <div id="feedback"></div>
+        <button id="btnVoltar" onclick="voltarMenu()">⬅ Voltar ao menu</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+/* === ESTILO GERAL === */
+body {
+  font-family: "Comic Sans MS", "Poppins", sans-serif;
+  background: linear-gradient(135deg, #ffecd2, #fcb69f, #fad0c4);
+  color: #333;
+  text-align: center;
+  margin: 10;
+  padding:10;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* === ELEMENTOS DECORATIVOS COM EMOJIS === */
+body::before {
+  content: "☁️ 🎈 🌈 ☁️ 🎈 ☁️ 🌈 🎈 ☁️";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  opacity: 0.8;
+  animation: flutuar 8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+body::after {
+  content: "🎈 ☁️ 🌈 ☁️ 🎈 ☁️ 🌈 🎈 ☁️";
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  opacity: 0.8;
+  animation: flutuar 10s ease-in-out infinite alternate-reverse;
+  pointer-events: none;
+}
+
+/* === CONTAINER === */
+.container {
+  max-width: 900px;
+  margin: 70px auto;
+  padding: 50px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 40px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.container:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* === TÍTULOS === */
+h1, h2 {
+  color: #ff4e50;
+  text-shadow: 3px 3px 0px #fff, 0 0 10px #ffb6b9;
+  font-size: 3rem;
+  margin-bottom: 20px;
+  animation: bounceIn 1s ease;
+}
+
+p {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #444444;
+}
+
+/* === BOTÕES GERAIS === */
+button, .option {
+  display: inline-block;
+  background: linear-gradient(135deg, #36d1dc, #5b86e5);
+  color: white;
+  border: none;
+  border-radius: 100px;
+  font-size: 1.6rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 50px 60px;
+  margin: 14px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+}
+
+button:hover, .option:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+/* === BOTÕES DO MENU === */
+.menu-btn {
+  width: 85%;
+  max-width: 340px;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+}
+
+/* ÍCONES DIVERTIDOS NOS BOTÕES */
+.menu-btn:nth-child(1)::before { content: "🎮 "; }
+.menu-btn:nth-child(2)::before { content: "🧩 "; }
+.menu-btn:nth-child(3)::before { content: "🏆 "; }
+.menu-btn:nth-child(4)::before { content: "🔙 "; }
+
+
+/* === CONTEÚDO DO JOGO === */
+#tituloJogo {
+  color: #ff6a00;
+  font-size: 2.8rem;
+  margin-bottom: 25px;
+  text-shadow: 2px 2px 5px #fff;
+}
+
+#conteudoJogo {
+  margin: 40px 0;
+}
+
+.option {
+  font-size: 1.8rem;
+  border-radius: 30px;
+  padding: 20px 30px;
+  width: 200px;
+  text-align: center;
+  color: white;
+  font-weight: bold;
+  animation: fadeIn 0.8s ease;
+}
+
+/* ÍCONES NAS OPÇÕES */
+.option[data-level="easy"]::before { content: "🌟 "; }
+.option[data-level="medium"]::before { content: "⚡ "; }
+.option[data-level="hard"]::before { content: "🔥 "; }
+
+.option.correct {
+  background: linear-gradient(135deg, #00c853, #b2ff59);
+  color: #fff;
+  transform: scale(1.15);
+}
+
+.option.wrong {
+  background: linear-gradient(135deg, #e53935, #ff5252);
+  color: #fff;
+  animation: shake 0.4s;
+}
+
+.opcoes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 60px;
+  margin-top: 35px;
+}
+
+/* === FEEDBACK === */
+#feedback {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-top: 25px;
+  color: #222;
+  min-height: 50px;
+  animation: fadeIn 0.8s ease;
+}
+
+/* === BOTÃO VOLTAR === */
+#btnVoltar, #voltarMenuBtn {
+  background: linear-gradient(135deg, #007bff, #00bcd4);
+  color: white;
+  border: none;
+  padding: 14px 35px;
+  border-radius: 40px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  margin-top: 50px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+}
+
+#btnVoltar:hover, #voltarMenuBtn:hover {
+  background: linear-gradient(135deg, #0056b3, #0288d1);
+  transform: scale(1.1);
+}
+
+#btnVoltar::before,
+#voltarMenuBtn::before {
+  content: "⬅️ ";
+}
+
+/* === ANIMAÇÕES === */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  75% { transform: translateX(-10px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes flutuar {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(10px); }
+}
+
+/* === RESPONSIVIDADE === */
+@media (max-width: 768px) {
+  h1, h2 { font-size: 2.4rem; }
+  .option { width: 150px; font-size: 1.3rem; }
+  button { font-size: 1.2rem; padding: 16px 24px; }
+  #feedback { font-size: 1.6rem; }
+}
